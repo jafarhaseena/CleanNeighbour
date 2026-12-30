@@ -264,6 +264,21 @@
       }
     }
 
+    // Helper: hash password in Demo Mode so plaintext passwords are never saved in localStorage
+    async function hashDemoPassword(email, password) {
+      const input = `cn:${email.toLowerCase()}:${password}`;
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 2166136261;
+      for (let i = 0; i < input.length; i++) {
+        h ^= input.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fnv1a:' + (h >>> 0).toString(16);
+    }
+
     // Registration form (Resident only)
     const regForm = document.getElementById('registerForm');
     if (regForm) {
@@ -294,7 +309,7 @@
             await api.post('/auth/register.php', { full_name, email, area, password, confirm_password });
             alertBox.innerHTML = '<div class="alert alert-success">Registration successful! Redirecting to login...</div>';
             showToast('Account created successfully.');
-            setTimeout(() => { window.location.href = 'login.html'; }, 1000);
+            setTimeout(() => { window.location.href = `login.html?registered=1&email=${encodeURIComponent(email)}`; }, 900);
           } catch (err) {
             alertBox.innerHTML = `<div class="alert alert-error">${escapeHTML(err.message)}</div>`;
           } finally {
@@ -303,36 +318,68 @@
           return;
         }
 
-        // Demo fallback when API_BASE_URL is not configured yet
+        // Demo mode: save the new resident and set them as the active account on next login
         const store = window.CNDemo.getStore();
         if (store.residents.some((r) => r.email.toLowerCase() === email)) {
-          alertBox.innerHTML = '<div class="alert alert-error">An account with that email address already exists in demo records.</div>';
+          alertBox.innerHTML = '<div class="alert alert-error">An account with that email address already exists.</div>';
           return;
         }
-        store.residents.unshift({
+        const passwordHash = await hashDemoPassword(email, password);
+        const newResident = {
           id: 'RES-' + (101 + store.residents.length),
           fullName: full_name,
           email,
           area,
           phone: 'Not provided',
+          role: 'Resident',
           registeredAt: window.CNDemo.addDaysISO(0),
+          status: 'Active',
+          passwordHash
+        };
+        store.residents.unshift(newResident);
+        store.currentResident = {
+          id: newResident.id,
+          fullName: newResident.fullName,
+          email: newResident.email,
+          phone: newResident.phone,
+          area: newResident.area,
+          role: 'Resident',
+          registeredAt: newResident.registeredAt,
           status: 'Active'
+        };
+        store.residentNotifications.unshift({
+          id: 'N-RES-' + Date.now(),
+          userId: newResident.id,
+          type: 'confirmation',
+          title: `Welcome to CleanNeighbour, ${full_name}!`,
+          message: `Your resident account for ${area} is ready. You can now view collection schedules and report missed pickups.`,
+          date: window.CNDemo.addDaysISO(0),
+          read: false
         });
         window.CNDemo.saveStore(store);
-        alertBox.innerHTML = '<div class="alert alert-success">Registration successful (demo). Redirecting to login...</div>';
-        showToast('Account created! Redirecting to sign in.');
-        setTimeout(() => { window.location.href = 'login.html'; }, 1100);
+        alertBox.innerHTML = '<div class="alert alert-success">Registration successful! Redirecting to sign in...</div>';
+        showToast('Account created! Please sign in.');
+        setTimeout(() => { window.location.href = `login.html?registered=1&email=${encodeURIComponent(email)}`; }, 900);
       });
     }
 
     // Resident Login form
     const loginForm = document.getElementById('residentLoginForm');
     if (loginForm) {
+      const params = new URLSearchParams(window.location.search);
+      const prefillEmail = params.get('email');
+      if (prefillEmail && qs('#loginEmail')) {
+        qs('#loginEmail').value = prefillEmail;
+      }
+      if (params.get('registered') === '1' && qs('#loginAlert')) {
+        qs('#loginAlert').innerHTML = '<div class="alert alert-success">Account created successfully! Please sign in with your new email and password.</div>';
+      }
+
       mountGoogleAuth(loginForm, qs('#loginAlert'), 'resident');
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = loginForm.querySelector('button[type="submit"]');
-        const email = qs('#loginEmail').value.trim();
+        const email = qs('#loginEmail').value.trim().toLowerCase();
         const password = qs('#loginPassword').value;
         const alertBox = qs('#loginAlert');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 4) {
@@ -354,7 +401,32 @@
           return;
         }
 
-        showToast('Signed in to Resident Portal (demo).');
+        // Demo mode: authenticate the exact matching resident (never default to Kamal Perera)
+        const store = window.CNDemo.getStore();
+        const matched = store.residents.find((r) => r.email.toLowerCase() === email);
+        if (!matched) {
+          alertBox.innerHTML = '<div class="alert alert-error">No resident account found for that email. Please register first.</div>';
+          return;
+        }
+        if (matched.passwordHash) {
+          const enteredHash = await hashDemoPassword(email, password);
+          if (enteredHash !== matched.passwordHash) {
+            alertBox.innerHTML = '<div class="alert alert-error">Incorrect email address or password.</div>';
+            return;
+          }
+        }
+        store.currentResident = {
+          id: matched.id,
+          fullName: matched.fullName,
+          email: matched.email,
+          phone: matched.phone || 'Not provided',
+          area: matched.area || 'Pampaimadu',
+          role: 'Resident',
+          registeredAt: matched.registeredAt || window.CNDemo.addDaysISO(0),
+          status: matched.status || 'Active'
+        };
+        window.CNDemo.saveStore(store);
+        showToast(`Welcome, ${matched.fullName}!`);
         window.location.href = 'resident/dashboard.html';
       });
     }
@@ -366,7 +438,7 @@
       adminLoginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = adminLoginForm.querySelector('button[type="submit"]');
-        const email = qs('#adminEmail').value.trim();
+        const email = qs('#adminEmail').value.trim().toLowerCase();
         const password = qs('#adminPassword').value;
         const alertBox = qs('#adminLoginAlert');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 4) {

@@ -55,9 +55,17 @@
       }
     }
 
-    // ---- LIVE PHP API MODE ----
+    // ---- LIVE API MODE ----
     if (isLive) {
       try {
+        if (api.IS_EMBEDDED_AUTH && page !== 'res-dashboard' && page !== 'res-profile') {
+          try {
+            const me = await api.get('/auth/me');
+            updateHeaderUser(me.user);
+          } catch (authErr) {
+            if (handleAuthRedirect(authErr)) return;
+          }
+        }
         if (page === 'res-dashboard') {
           const data = await api.get('/resident/dashboard.php');
           updateHeaderUser(data.user);
@@ -308,7 +316,11 @@
 
     // ---- LOCAL DEMO FALLBACK MODE (active until API_BASE_URL is configured) ----
     const store = window.CNDemo.getStore();
-    renderUnreadAndDropdown(store.residentNotifications);
+    updateHeaderUser(store.currentResident);
+    const getMyNotifs = (s) => s.residentNotifications.filter(
+      (n) => (n.userId ? n.userId === s.currentResident.id : s.currentResident.id === 'RES-101')
+    );
+    renderUnreadAndDropdown(getMyNotifs(store));
 
     if (page === 'res-dashboard') {
       const myComplaints = store.complaints.filter((c) => c.residentId === store.currentResident.id);
@@ -331,9 +343,10 @@
       qs('#resDashComplaints').innerHTML = myComplaints.slice(0, 4).map((c) => `
         <tr><td class="mono">${escapeHTML(c.id)}</td><td>${escapeHTML(c.subject)}</td><td>${statusBadge(c.status)}</td><td><a href="complaint-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-outline btn-sm">View</a></td></tr>
       `).join('');
-      qs('#resDashNotifs').innerHTML = store.residentNotifications.slice(0, 3).map((n) => `
+      const myNotifs = getMyNotifs(store);
+      qs('#resDashNotifs').innerHTML = myNotifs.slice(0, 3).map((n) => `
         <li class="notif-row ${n.read ? '' : 'unread'}"><div><div class="notif-title">${escapeHTML(n.title)}</div><p class="notif-body">${escapeHTML(n.message)}</p><span class="notif-time">${formatDate(n.date)}${n.read ? '' : ' · Unread'}</span></div></li>
-      `).join('');
+      `).join('') || '<li class="empty-state">No notifications yet.</li>';
     }
 
     if (page === 'res-schedules') {
@@ -395,7 +408,7 @@
         const newId = 'CMP-' + (1043 + fresh.complaints.length);
         const todayISO = window.CNDemo.addDaysISO(0);
         fresh.complaints.unshift({ id: newId, residentId: fresh.currentResident.id, residentName: fresh.currentResident.fullName, residentEmail: fresh.currentResident.email, area, wasteType, expectedDate, subject, description, status: 'Pending', adminNote: 'Waiting for review.', submittedAt: todayISO, history: [{ status: 'Pending', date: todayISO, note: 'Complaint submitted by resident.' }] });
-        fresh.residentNotifications.unshift({ id: 'N-RES-' + Date.now(), type: 'confirmation', title: `Complaint ${newId} Submitted`, message: `Received for ${area}.`, date: todayISO, read: false });
+        fresh.residentNotifications.unshift({ id: 'N-RES-' + Date.now(), userId: fresh.currentResident.id, type: 'confirmation', title: `Complaint ${newId} Submitted`, message: `Received for ${area}.`, date: todayISO, read: false });
         fresh.adminNotifications.unshift({ id: 'N-ADM-' + Date.now(), type: 'complaint', title: `New Complaint ${newId}`, message: `${subject} (${area})`, date: todayISO, read: false });
         window.CNDemo.saveStore(fresh);
         alertBox.innerHTML = `<div class="alert alert-success">Complaint <strong>${newId}</strong> submitted (demo).</div>`;
@@ -444,9 +457,12 @@
       const countEl = qs('#resNotifUnreadLabel');
       const render = () => {
         const s = window.CNDemo.getStore();
-        renderUnreadAndDropdown(s.residentNotifications);
-        countEl.textContent = `${s.residentNotifications.filter((n) => !n.read).length} unread notification(s)`;
-        listEl.innerHTML = s.residentNotifications.map((n) => `<li class="notif-row ${n.read ? '' : 'unread'}"><div><div class="notif-title">${escapeHTML(n.title)}</div><p class="notif-body">${escapeHTML(n.message)}</p><span class="notif-time">${escapeHTML(n.type.toUpperCase())} · ${formatDate(n.date)}</span></div>${n.read ? '' : `<button type="button" class="btn btn-outline btn-sm" data-mark-read="${escapeHTML(n.id)}">Mark as Read</button>`}</li>`).join('');
+        const mine = getMyNotifs(s);
+        renderUnreadAndDropdown(mine);
+        countEl.textContent = `${mine.filter((n) => !n.read).length} unread notification(s)`;
+        listEl.innerHTML = mine.length
+          ? mine.map((n) => `<li class="notif-row ${n.read ? '' : 'unread'}"><div><div class="notif-title">${escapeHTML(n.title)}</div><p class="notif-body">${escapeHTML(n.message)}</p><span class="notif-time">${escapeHTML(n.type.toUpperCase())} · ${formatDate(n.date)}</span></div>${n.read ? '' : `<button type="button" class="btn btn-outline btn-sm" data-mark-read="${escapeHTML(n.id)}">Mark as Read</button>`}</li>`).join('')
+          : '<li class="empty-state">No notifications yet.</li>';
         qsa('[data-mark-read]', listEl).forEach((btn) => {
           btn.addEventListener('click', () => {
             const fresh = window.CNDemo.getStore();
@@ -458,7 +474,7 @@
       };
       qs('#markAllResRead').addEventListener('click', () => {
         const fresh = window.CNDemo.getStore();
-        fresh.residentNotifications.forEach((x) => { x.read = true; });
+        getMyNotifs(fresh).forEach((x) => { x.read = true; });
         window.CNDemo.saveStore(fresh); render(); showToast('All notifications marked as read.');
       });
       render();
@@ -476,6 +492,7 @@
         fresh.currentResident.phone = qs('#profPhone').value.trim();
         fresh.currentResident.area = qs('#profArea').value;
         window.CNDemo.saveStore(fresh);
+        updateHeaderUser(fresh.currentResident);
         qs('#profDisplayName').textContent = fresh.currentResident.fullName;
         qs('#profileAlert').innerHTML = '<div class="alert alert-success">Profile updated in frontend demo.</div>';
         showToast('Profile saved.');
