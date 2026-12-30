@@ -1,0 +1,6 @@
+{
+  "name": "CleanNeighbour",
+  "description": "A Web-Based Community Waste Collection Schedule and Missed Pickup Reporting System — complete responsive frontend preview and downloadable PHP/MySQL XAMPP project package.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resident Login — CleanNeighbour</title>
+  <meta name="description" content="CleanNeighbour — Community Waste Collection Schedule and Missed Pickup Reporting System.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<!-- PHP TEMPLATE NOTE: Extract to includes/public-header.php -->
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+      <span>CleanNeighbour</span>
+    </a>
+    <nav class="nav-menu" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="collection-info.html" class="nav-link">Collection Info</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      <button type="button" class="nav-toggle" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+
+<div class="auth-wrapper">
+  <div class="auth-side">
+    <img src="assets/images/hero-community.jpg" alt="Clean residential street">
+    <div class="auth-side-content">
+      <span class="hero-kicker" style="color:#86efac;">Welcome Back</span>
+      <h2>Track Schedules &amp; Reports in One Place.</h2>
+      <p>View your upcoming garbage pickup window, receive reminders, and check administrator responses to your missed-pickup complaints.</p>
+    </div>
+    <div class="auth-side-content" style="font-size:0.84rem;color:#bbf7d0;">
+      Need admin access? <a href="admin-login.html" style="color:#ffffff;text-decoration:underline;">Administrator Login</a>
+    </div>
+  </div>
+  <div class="auth-form-panel">
+    <div class="auth-card">
+      <h1>Resident Login</h1>
+      <p style="font-size:0.9rem;">Sign in to your CleanNeighbour resident dashboard.</p>
+      <div id="loginAlert"></div>
+      <form id="residentLoginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" value="kamal@vavuniya.lk" placeholder="you@vavuniya.lk" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-control" value="Resident@123" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" aria-label="Show password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Resident Portal</button>
+      </form>
+      <div class="demo-box">
+        <strong>Frontend Demo Credentials</strong>
+        Email: <span class="mono">kamal@vavuniya.lk</span> · Password: <span class="mono">Resident@123</span>
+      </div>
+      <div class="auth-divider"></div>
+      <p style="text-align:center;font-size:0.88rem;margin:0;">
+        New resident? <a href="register.html"><strong>Create an Account</strong></a>
+        &nbsp;·&nbsp;
+        <a href="admin-login.html">Admin Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+</main>
+<!-- PHP TEMPLATE NOTE: Extract to includes/public-footer.php -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" style="background:#22c55e;color:#052e16;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+          <span>CleanNeighbour</span>
+        </div>
+        <p style="color:#cbd5e1;font-size:0.88rem;max-width:34ch;">A Web-Based Community Waste Collection Schedule and Missed Pickup Reporting System serving neighborhoods in Vavuniya, Sri Lanka.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="collection-info.html">Collection Information</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Accounts</h4>
+        <ul class="footer-links">
+          <li><a href="register.html">Resident Registration</a></li>
+          <li><a href="login.html">Resident Login</a></li>
+          <li><a href="admin-login.html">Administrator Login</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Academic Project</h4>
+        <ul class="footer-links">
+          <li>University of Vavuniya, Sri Lanka</li>
+          <li>BICT Honours Degree</li>
+          <li>TICT3153 – Software Engineering</li>
+          <li>Demo Data Only (PHP/MySQL Ready)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CleanNeighbour. All rights reserved.</span>
+      <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/api-config.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

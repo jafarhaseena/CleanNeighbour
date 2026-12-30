@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report Missed Pickup — CleanNeighbour Resident</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-page="res-report">
+<div class="dashboard-shell">
+  <div class="sidebar-overlay"></div>
+  <!-- PHP TEMPLATE NOTE: Extract to includes/resident-sidebar.php -->
+  <aside class="sidebar" aria-label="Resident navigation">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-brand">
+        <span class="brand-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+        <span>CleanNeighbour</span>
+      </a>
+    </div>
+    <span class="sidebar-role">RESIDENT PORTAL</span>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Dashboard</span></span></a>
+      <a href="schedules.html" class="sidebar-link"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Collection Schedules</span></span></a>
+      <a href="reminders.html" class="sidebar-link"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg><span>Collection Reminders</span></span></a>
+      <a href="report-complaint.html" class="sidebar-link active"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg><span>Report Missed Pickup</span></span></a>
+      <a href="complaints.html" class="sidebar-link"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg><span>My Complaints</span></span></a>
+      <a href="notifications.html" class="sidebar-link"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Notifications</span></span><span class="sidebar-badge" data-res-unread>0</span></a>
+      <a href="profile.html" class="sidebar-link"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>My Profile</span></span></a>
+      <a href="change-password.html" class="sidebar-link"><span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Change Password</span></span></a>
+      <a href="../login.html" class="sidebar-link">
+        <span class="sidebar-link-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Logout</span></span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <span class="avatar-circle">KP</span>
+        <div>
+          <span class="sidebar-user-name">Kamal Perera</span>
+          <span class="sidebar-user-email">kamal@vavuniya.lk</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="dashboard-main">
+    <!-- PHP TEMPLATE NOTE: Extract to includes/resident-topbar.php -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="topbar-title">Report Missed Pickup</div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-welcome">Welcome, <strong>Kamal Perera</strong></span>
+        <div class="dropdown">
+          <button type="button" class="icon-btn" data-dropdown-toggle="resNotifMenu" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-count-dot" data-res-unread style="display:none;">0</span>
+          </button>
+          <div class="dropdown-menu" id="resNotifMenu">
+            <div class="dropdown-head">
+              <span>Notifications</span>
+              <a href="notifications.html" style="font-size:0.78rem;">View all</a>
+            </div>
+            <div id="resNotifDropdownList"></div>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button type="button" class="profile-btn" data-dropdown-toggle="resProfileMenu">
+            <span class="avatar-circle">KP</span>
+            <span class="profile-name-text">Kamal</span>
+          </button>
+          <div class="dropdown-menu menu-sm" id="resProfileMenu">
+            <a href="profile.html" class="dropdown-item">My Profile</a>
+            <a href="change-password.html" class="dropdown-item">Change Password</a>
+            <a href="../index.html" class="dropdown-item">Public Website</a>
+            <a href="../login.html" class="dropdown-item" style="color:#991b1b;">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-body">
+      <div class="demo-banner">Frontend Prototype · Using local browser demo data ready for future PHP &amp; MySQL integration.</div>
+      
+      <div class="panel" style="max-width:760px;">
+        <div class="panel-head"><h3>Missed Garbage Pickup Form</h3></div>
+        <div class="panel-body">
+          <div id="reportAlert"></div>
+          <form id="reportComplaintForm" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="cmpArea" class="form-label">Collection Area</label><select id="cmpArea" class="form-control" required><option value="">Select area...</option><option selected>Pampaimadu</option><option>Kovilkulam</option><option>Town Centre</option><option>Vairavapuliyankulam</option><option>Thonikkal</option><option>Kandapuram</option></select></div>
+              <div class="form-group"><label for="cmpType" class="form-label">Waste Type</label><select id="cmpType" class="form-control" required><option value="">Select type...</option><option>Organic Waste</option><option>Recyclable Waste</option><option>General Waste</option><option>Non-recyclable Waste</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="cmpDate" class="form-label">Expected Collection Date</label><input id="cmpDate" type="date" class="form-control" required></div>
+              <div class="form-group"><label for="cmpSubject" class="form-label">Complaint Subject</label><input id="cmpSubject" type="text" class="form-control" placeholder="e.g., Missed organic pickup on Lane 2" required></div>
+            </div>
+            <div class="form-group"><label for="cmpDesc" class="form-label">Description of Missed Collection</label><textarea id="cmpDesc" class="form-control" placeholder="Provide street/lane name, house landmark, and details of uncollected bins..." required></textarea></div>
+            <div class="form-group"><label class="form-label">Optional Photo Evidence</label><label for="cmpImage" class="upload-box" style="display:block;"><input id="cmpImage" type="file" accept="image/*" style="display:none;"><span id="cmpImageLabel" style="font-size:0.9rem;color:var(--text-muted);font-weight:500;">Click to attach an optional photo (JPG/PNG)</span></label></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;"><button type="submit" class="btn btn-primary">Submit Complaint</button><a href="complaints.html" class="btn btn-outline">Cancel</a></div>
+          </form>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+</div>
+<script src="../assets/js/api-config.js"></script>
+<script src="../assets/js/demo-data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/resident.js"></script>
+</body>
+</html>

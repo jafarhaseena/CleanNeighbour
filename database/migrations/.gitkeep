@@ -1,0 +1,2 @@
+# Place future incremental PostgreSQL migration files here (e.g., 002_add_complaint_photos.sql).
+# The initial complete schema lives in ../supabase-schema.sql.

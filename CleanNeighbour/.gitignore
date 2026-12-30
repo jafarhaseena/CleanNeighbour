@@ -1,0 +1,33 @@
+# Environment & Secret Files (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Logs & Temporary Files
+*.log
+error_log
+php_errors.log
+tmp/
+temp/
+
+# Dependencies (if added later)
+vendor/
+node_modules/
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local Uploads & Backups
+backend/uploads/
+*.sql.bak
+*.dump
+*.zip
